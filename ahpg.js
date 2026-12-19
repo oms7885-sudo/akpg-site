@@ -460,7 +460,7 @@ void main(){
   vec2 gp = gl_FragCoord.xy - 0.5*uRes;
   vec2 id = floor(gp/cell);
   vec2 cc = (id + 0.5)*cell/(0.5*uSide);
-  float r0 = 0.70, r1 = 0.92;   // pixel band, pushed outwards (was 0.62-0.90)
+  float r0 = 0.78, r1 = 0.96;   // pixel band, pushed outwards (was 0.62-0.90)
   cc *= kShrink;
   float u = (length(cc)/kShrink - r0)/(r1 - r0);
   vec3 col;
