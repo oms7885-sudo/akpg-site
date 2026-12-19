@@ -464,7 +464,7 @@ void main(){
   cc *= kShrink;
   float u = (length(cc)/kShrink - r0)/(r1 - r0);
   vec3 col;
-  if (uPixel > 0.5 && u > 0.0 && drift(id, vec2(0.0)) < u*1.7) {
+  if (uPixel > 0.5 && u > 0.0 && drift(id, vec2(0.0)) < u*u*1.7) {   // few stray cells on the inner side
     bool inC = (uFull > 0.5) || max(abs(cc.x), abs(cc.y)) < 1.0;
     vec3 bg = ground(gp, cell);
     bool keep = drift(id, vec2(41.3, 7.9)) >= smoothstep(0.55, 1.35, u);
