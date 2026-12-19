@@ -289,6 +289,10 @@ function size() {
   if (wave.width !== ww || wave.height !== wh) { wave.width = ww; wave.height = wh; }
 }
 const ro = new ResizeObserver(size); ro.observe(vis); ro.observe(wave); addEventListener('resize', size); addEventListener('scroll', size, { passive: true }); size();
+// the square moves when the logo or the font arrives (the top bar changes height): place the picture again
+ro.observe(document.querySelector('.top')); ro.observe(document.querySelector('main'));
+document.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', size));
+if (document.fonts) document.fonts.ready.then(size); addEventListener('load', size);
 
 // live waveform like the reference: a filled white envelope of the last ~0.7 s
 const wl = new Float32Array(32768), wr = new Float32Array(32768);
