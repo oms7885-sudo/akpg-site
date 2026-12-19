@@ -456,7 +456,7 @@ void main(){
   }
   vec2 c = kShrink*(gl_FragCoord.xy - 0.5*uRes) / (0.5*uSide);
   bool inSq = (uFull > 0.5) || max(abs(c.x), abs(c.y)) < 1.0;
-  float cell = max(4.0, uSide/56.0);
+  float cell = max(3.0, uSide/96.0);   // rim cells (was /56)
   vec2 gp = gl_FragCoord.xy - 0.5*uRes;
   vec2 id = floor(gp/cell);
   vec2 cc = (id + 0.5)*cell/(0.5*uSide);
