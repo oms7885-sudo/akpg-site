@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Products by Judavi — TAPEWORKS tape saturator and FX plugin, AHPG audio visualizer plugin, LAMINAR fluid synthesizer and an interactive web synth.">
+<meta name="theme-color" content="#ffffff">
+<title>AKPG — Products</title>
+<style>
+/* Layout: product index — full-width rows, giant name behind centred media, rows tilt back as they scroll away */
+@font-face{font-family:"Heros";src:url("https://judavi.kr/fonts/heros-regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Heros";src:url("https://judavi.kr/fonts/heros-bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("https://judavi.kr/fonts/geist-mono.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{--bg:#fff;--ink:#0d0d0d;--mute:rgba(13,13,13,.5);--pad:28px;--gap:16px;--blue:#1f45ff;
+  --f:"Helvetica Neue",Helvetica,"Heros",Arial,"Noto Sans KR",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:var(--bg)}
+body{font-family:var(--f);color:var(--ink);font-size:12px;line-height:1.3;padding:0 var(--pad);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.s{font-size:10px;letter-spacing:.02em;text-transform:uppercase}
+.mono{font-family:var(--mono)}
+
+.top{padding-top:22px}
+.top .c1{grid-column:1/4}.top .c2{grid-column:6/9}.top .c3{grid-column:10/13;text-align:right}
+.top a:hover{opacity:.45}
+.hero{padding-top:clamp(90px,17vh,170px)}
+.hero h1{grid-column:5/13;text-align:right;font-weight:700;font-size:clamp(54px,6.2vw,96px);line-height:.9;letter-spacing:-.035em;text-transform:uppercase}
+.hero h1 i{font-style:normal;color:var(--blue)}
+.intro{padding:110px 0 140px;align-items:start}
+.intro .lab{grid-column:1/4}
+.intro p{grid-column:7/10;font-family:var(--mono);font-size:12px;line-height:1.35}
+.intro .count{grid-column:10/13;text-align:right}
+
+/* rows */
+.rows{perspective:1600px}
+.row{position:relative;min-height:100vh;min-height:100svh;padding:16px 0 56px;transform-origin:50% 100%;will-change:transform,opacity}
+.row .head{display:flex;justify-content:space-between;align-items:baseline}
+.row .head b{font-size:15px;font-weight:400;letter-spacing:-.01em}
+.row .head b sup{font-size:8px;margin-left:1px}
+.row .stage{position:relative;display:grid;place-items:center;padding:56px 0 0;margin-top:14px}
+.row .ghost{margin-top:64px;font-size:clamp(44px,7vw,116px);font-weight:400;letter-spacing:-.05em;line-height:.86;white-space:nowrap;user-select:none}
+.row .media{position:relative;width:min(50vw,86svh,760px);background:#f2f2f2;overflow:hidden;cursor:pointer}
+.row .media.sq{width:min(40vw,54svh,640px)}
+.row .media.tall{width:auto;height:min(60svh,700px);aspect-ratio:480/818}
+.row .media img,.row .media video{display:block;width:100%;height:100%;object-fit:cover}
+.row .media .alt{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.row .media.flip .alt{opacity:1}
+.row .media .hint{position:absolute;left:10px;bottom:9px;font-size:10px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.85);padding:4px 6px 3px}
+.row .media .new{position:absolute;top:0;right:0;background:var(--blue);color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em;padding:5px 7px 4px}
+.row .foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:18px;align-items:start}
+.row .tag{grid-column:1/5;font-size:clamp(18px,1.6vw,24px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.row .desc{grid-column:5/9;font-size:12px;line-height:1.4}
+.row .spec{grid-column:9/13;font-family:var(--mono);font-size:11px;line-height:1.55;text-align:right}
+.row .spec span{display:block}
+.row .spec .m{display:inline;color:var(--mute)}
+
+.end{padding:120px 0 22px;align-items:end}
+.end .c1{grid-column:1/7}.end .c3{grid-column:7/13;text-align:right}
+.end a:hover{opacity:.45}
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.55s cubic-bezier(.6,0,.2,1) both pg-out}
+::view-transition-new(root){animation:.55s cubic-bezier(.6,0,.2,1) both pg-in}
+@keyframes pg-out{to{transform:translateX(-12%);opacity:0}}
+@keyframes pg-in{from{transform:translateX(12%);opacity:0}}
+
+@media (max-width:1000px){
+  .row .media{width:72vw}
+  .row .tag{grid-column:1/7}.row .desc{grid-column:7/13}
+  .row .spec{grid-column:1/13;text-align:left;margin-top:16px}
+  .intro p{grid-column:5/13}.intro .count{display:none}
+}
+@media (max-width:640px){
+  :root{--pad:16px;--gap:12px}
+  .top .c2{display:none}.top .c1{grid-column:1/7}.top .c3{grid-column:7/13}
+  .hero{padding-top:22vh}
+  .hero h1{grid-column:1/13;font-size:15.5vw}
+  .intro{padding:80px 0 100px}
+  .intro .lab{grid-column:1/13;margin-bottom:14px}
+  .intro p{grid-column:1/13}
+  .row{min-height:auto;padding-bottom:110px}
+  .row .stage{padding:36px 0 0}
+  .row .ghost{font-size:11vw;margin-top:40px}
+  .row .media,.row .media.sq{width:100%}
+  .row .media.tall{width:78%;height:auto}
+  .row .tag,.row .desc,.row .spec{grid-column:1/13}
+  .row .desc{margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){.row{transform:none!important;opacity:1!important}::view-transition-old(root),::view-transition-new(root){animation:none}}
+</style>
+</head>
+<body>
+<header class="g top s"><a class="c1" href="./">[ &larr; Back ]</a></header>
+
+<section class="g hero"><h1>Products</h1></section>
+
+<section class="g intro"><span class="lab s">[ Products ]</span><p>Plugins, instruments and interactive works by Judavi.</p><span class="count s mono" id="count"></span></section>
+
+<main class="rows" id="rows"></main>
+
+
+<script>
+/* ===== PRODUCTS — edit here only =====
+   big: the large name shown under the media
+   media: {video, poster} or {img, alt (second image shown on tap/hover)}; tall:true for portrait media */
+const PRODUCTS = [
+  {name:"TAPEWORKS", kind:"Saturator & FX Plugin", big:"TAPEWORKS", isNew:true,
+   media:{img:"https://judavi.kr/products/tapeworks.webp", ratio:"1600/1182"},
+   tag:"An analog tape rack.",
+   desc:"Tape saturation, tape echo and tape FX in one rack — speed, bias, flutter and wear, from new tape to worn.",
+   spec:[["Modules","TB-100 Saturation · TB-200 Echo · TB-300 FX"],["FX","Double · Flange · Wobble · Lo-Fi"],["Tape","7.5 · 15 · 30 IPS"]]},
+  {name:"AHPG", tm:true, kind:"Audio Visualizer Plugin", big:"AHPG", sq:true,
+   media:{video:"https://judavi.kr/products/ahpg.mp4", poster:"https://judavi.kr/products/ahpg.jpg", ratio:"1/1"},
+   tag:"Kicks strike liquid.",
+   desc:"Every kick strikes the surface. Five presets plus random, switching on every beat.",
+   spec:[["Version","1.0.0"],["Format","VST3 · CLAP · AU · LV2"],["System","macOS · Windows"]]},
+  {name:"FLOW", kind:"Interactive Web", big:"FLOW", tall:true,
+   media:{video:"https://judavi.kr/products/flow.mp4", poster:"https://judavi.kr/products/flow.jpg"},
+   tag:"Flow becomes frequency.",
+   desc:"A web synth played by swiping — your gesture sets pitch and delay. Write a letter on it, like letter paper, and send it.",
+   spec:[["Input","Swipe"],["Controls","Pitch · Delay"],["Platform","Web, mobile"]]},
+  {name:"LAMINAR", kind:"Fluid Synthesizer", big:"LAMINAR", sq:true,
+   media:{img:"https://judavi.kr/products/laminar.webp", ratio:"1/1"},
+   tag:"Play the flow.",
+   desc:"A synthesizer played with your hands, in midair. Raise your hand to raise the note, move right to stack chords, stay to hold reverb and echo.",
+   spec:[["Display","P3 LED panel, 128 × 32 px"],["Board","483 × 133 mm white PCB"],["Output","XLR × 2, 3.5 mm × 1"]]},
+];
+/* ===== END PRODUCTS ===== */
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.getElementById("count").textContent = String(PRODUCTS.length).padStart(2,"0") + " items";
+
+document.getElementById("rows").innerHTML = PRODUCTS.map((p,i) => {
+  const m = p.media;
+  const inner = m.video
+    ? `<video src="${esc(m.video)}" poster="${esc(m.poster)}" muted loop playsinline preload="none" aria-label="${esc(p.name)}"></video>`
+    : `<img src="${esc(m.img)}" alt="${esc(p.name)}" loading="lazy">${m.alt?`<img class="alt" src="${esc(m.alt)}" alt="${esc(p.name)} — back" loading="lazy"><span class="hint">${esc(m.hint||"Tap")}</span>`:""}`;
+  return `<article class="row" id="p${i+1}">
+  <div class="head"><b>${esc(p.name)}${p.tm?"<sup>™</sup>":""}</b><span class="mono s">${esc(p.kind)}</span></div>
+  <div class="stage">
+    <div class="media${p.tall?" tall":""}${p.sq?" sq":""}${m.video?"":" still"}"${m.ratio?` style="aspect-ratio:${m.ratio}"`:""}>${inner}${p.isNew?'<span class="new">NEW</span>':""}</div></div>
+  <div class="ghost" aria-hidden="true">${esc(p.big)}</div>
+  <div class="foot"><div class="tag">${esc(p.tag)}</div><p class="desc">${esc(p.desc)}</p><div class="spec">${p.spec.map(([k,v])=>`<span><span class="m">${esc(k)}</span> ${esc(v)}</span>`).join("")}</div></div>
+</article>`; }).join("");
+
+/* keep the big names inside the row */
+function fit(){ document.querySelectorAll(".row .ghost").forEach(g => { g.style.fontSize = ""; const w = g.scrollWidth, cw = g.clientWidth; if (w > cw) g.style.fontSize = (parseFloat(getComputedStyle(g).fontSize) * cw / w * .98) + "px"; }); }
+fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit);
+
+/* image flip (LAMINAR front/back) */
+document.querySelectorAll(".media.still").forEach(m => { if (!m.querySelector(".alt")) return;
+  m.addEventListener("click", () => m.classList.toggle("flip"));
+  m.addEventListener("mouseenter", () => m.classList.add("flip")); m.addEventListener("mouseleave", () => m.classList.remove("flip")); });
+
+/* videos play only while visible */
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting){ v.preload = "auto"; v.play().catch(()=>{}); } else v.pause(); }), {threshold:.15});
+document.querySelectorAll(".row video").forEach(v => vio.observe(v));
+
+/* rows tilt back as they leave the top of the screen (measured on the untransformed layout) */
+const rows = [...document.querySelectorAll(".row")];
+function tilt(){
+  const vh = innerHeight, base = document.getElementById("rows").offsetTop;
+  rows.forEach(r => {
+    const top = r.offsetTop + base - scrollY;
+    const t = Math.max(0, Math.min(1, -top / (vh*.85)));
+    const e = t*t*(3-2*t);
+    r.style.transform = t ? `rotateX(${(e*42).toFixed(2)}deg) scale(${(1-e*.12).toFixed(4)})` : "";
+    r.style.opacity = t ? (1 - e*.75).toFixed(3) : "";
+  });
+}
+if (!reduce){ let q = 0; addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(() => { q = 0; tilt(); }); }, {passive:true}); addEventListener("resize", tilt); tilt(); }
+</script>
+</body>
+</html>
