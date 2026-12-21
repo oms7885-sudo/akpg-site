@@ -269,7 +269,7 @@ function setPixel(on) {
   P.pixel = on ? 1 : 0;
   $('modeSq').setAttribute('aria-pressed', !on); $('modePx').setAttribute('aria-pressed', on);
 }
-setPixel(true);  // opens on the pixelated round rim
+setPixel(false);  // opens on the plain square screen
 $('modeSq').onclick = () => setPixel(false);
 $('modePx').onclick = () => setPixel(true);
 
